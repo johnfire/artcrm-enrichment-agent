@@ -29,8 +29,8 @@ _SKIP_FETCH_DOMAINS = re.compile(
 
 def _build_search_query(contact: dict) -> str:
     """Build a language-aware search query for a contact."""
-    name = contact["name"]
-    city = contact["city"]
+    name = contact.get("name", "")
+    city = contact.get("city", "")
     country = contact.get("country", "DE")
 
     if country in ("DE", "AT", "CH"):
@@ -123,8 +123,8 @@ class _EnrichmentAgent:
         Writes any found data directly to DB.
         Returns True if anything was written.
         """
-        name = contact["name"]
-        city = contact["city"]
+        name = contact.get("name", "")
+        city = contact.get("city", "")
         contact_id = contact["id"]
         missing_website = not contact.get("website")
         missing_email = not contact.get("email")
